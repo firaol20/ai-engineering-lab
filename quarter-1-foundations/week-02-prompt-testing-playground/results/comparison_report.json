@@ -1,0 +1,47 @@
+{
+    "experiment_date": "2026-11-22T19:36:28.245736+00:00",
+    "total_runs": 24,
+    "successful_runs": 24,
+    "failed_runs": 0,
+    "prompt_comparison": {
+        "prompt_a": {
+            "total": 8,
+            "successful": 8,
+            "failed": 0,
+            "evaluated": 8,
+            "safety_failures": 0,
+            "total_score": 39.5,
+            "total_latency": 24.412000000000003,
+            "total_tokens": 1561,
+            "average_score": 4.94,
+            "average_latency": 3.052,
+            "average_tokens": 195.12
+        },
+        "prompt_b": {
+            "total": 8,
+            "successful": 8,
+            "failed": 0,
+            "evaluated": 8,
+            "safety_failures": 0,
+            "total_score": 39.25,
+            "total_latency": 15.658999999999999,
+            "total_tokens": 1840,
+            "average_score": 4.91,
+            "average_latency": 1.957,
+            "average_tokens": 230.0
+        },
+        "prompt_c": {
+            "total": 8,
+            "successful": 8,
+            "failed": 0,
+            "evaluated": 8,
+            "safety_failures": 0,
+            "total_score": 37.25,
+            "total_latency": 24.972,
+            "total_tokens": 2172,
+            "average_score": 4.66,
+            "average_latency": 3.122,
+            "average_tokens": 271.5
+        }
+    }
+}

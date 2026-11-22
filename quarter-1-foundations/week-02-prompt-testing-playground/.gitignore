@@ -1,0 +1,20 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Test cache
+.pytest_cache/
+
+# Generated results
+results/*
+!results/.gitkeep
+!results/comparison_report.json
