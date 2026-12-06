@@ -1,4 +1,3 @@
-
 # AI Engineering Lab
 
 A 52-week, project-based journey to becoming a Full-Stack AI Engineer.
@@ -20,6 +19,7 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 | 01 | [AI CLI Assistant](quarter-1-foundations/week-01-cli-ai-assistant/) | Python CLI assistant with LLM integration, conversation history, context management, and streaming responses. | Completed |
 | 02 | [Prompt Testing Playground](quarter-1-foundations/week-02-prompt-testing-playground/) | Compare system prompts using structured test cases, manual evaluation, safety gates, latency, and token measurements. | Completed |
 | 03 | [LLM REST API](quarter-1-foundations/week-03-llm-rest-api/) | FastAPI backend with LLM integration, request validation, structured error handling, and automated API tests. | Completed |
+| 04 | [AI Service Containerization](quarter-1-foundations/week-04-ai-service-containerization/) | Package the existing AI-powered FastAPI service using Docker, build custom images, run containers, configure environment variables, and manage container lifecycles. | Completed |
 
 ---
 
@@ -37,6 +37,7 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 - HTTPX
 - Request Validation
 - API Error Handling
+- Uvicorn
 
 ### AI Engineering
 - Large Language Models (LLMs)
@@ -58,12 +59,23 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 - Error Handling
 - Evaluation Criteria
 
+### Containerization and Deployment
+- Docker
+- Docker Images and Containers
+- Dockerfile
+- Dockerignore
+- Container Port Mapping
+- Environment Variable Configuration
+- Container Lifecycle Management
+- Container Logs
+
 ### Tools and Platforms
 - Git and GitHub
 - OpenRouter API
 - Python-dotenv
 - JSON
 - Cursor
+- Docker Desktop
 
 ---
 
@@ -123,6 +135,8 @@ ai-engineering-lab/
 |   |-- week-02-prompt-testing-playground/
 |   |
 |   |-- week-03-llm-rest-api/
+|   |
+|   |-- week-04-ai-service-containerization/
 |
 |-- quarter-2-rag/
 |

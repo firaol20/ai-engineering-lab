@@ -1,56 +1,185 @@
 # Week 04 — AI Service Containerization
 
-**Status:** Not started
+## Overview
 
-## Problem
+This project demonstrates how to package an existing AI-powered REST API using Docker.
 
-Package an AI API using Docker.
+It builds upon **Week 03 — LLM REST API**, which uses FastAPI and OpenRouter to generate AI responses.
 
-## Intended user
+The goal is to make the application portable and easier to run across different environments using Docker containers.
 
-Who would benefit from this solution?
+## Learning Objectives
 
-## Hypothesis
+- Understand Docker images and containers.
+- Write a Dockerfile.
+- Build a custom Docker image.
+- Run a FastAPI application inside a Docker container.
+- Configure environment variables securely.
+- Map container ports to host ports.
+- Inspect and manage Docker containers.
+- View application logs.
 
-What do you expect to happen?
+## Project Architecture
 
-## Learning objectives
+```text
+Client (Browser)
+      |
+      | HTTP Request
+      v
+Host Machine (Port 8001)
+      |
+      | Docker Port Mapping
+      v
+Docker Container (Port 8000)
+      |
+      v
+FastAPI Application
+      |
+      v
+LLM Service
+      |
+      v
+OpenRouter API
+      |
+      v
+AI Response
+```
 
-- Understand the underlying concepts.
-- Build a working experiment.
-- Compare different approaches.
-- Measure performance and quality.
-- Document failures.
+## Tech Stack
 
-## Implementation plan
+- Python 3.12
+- FastAPI
+- Uvicorn
+- HTTPX
+- OpenRouter API
+- Docker
 
-1. Research the problem.
-2. Define the baseline.
-3. Implement the experiment.
-4. Write tests.
-5. Collect results.
-6. Document conclusions.
+## Project Structure
 
-## Evaluation
+```text
+week-04-ai-service-containerization/
+│
+├── src/
+│   ├── main.py
+│   ├── schemas/
+│   └── services/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
 
-| Metric | Method | Result |
+## Environment Configuration
+
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+OPENROUTER_API_KEY=your_api_key_here
+OPENROUTER_MODEL=your_model_name_here
+```
+
+Never commit your actual `.env` file or expose your API key.
+
+## Docker Setup
+
+### 1. Build the Docker Image
+
+```bash
+docker build -t ai-engineering-api:week4 .
+```
+
+### 2. Run the Container
+
+```bash
+docker run -d \
+  --name ai-api-week4-container \
+  -p 8001:8000 \
+  --env-file .env \
+  ai-engineering-api:week4
+```
+
+### 3. Verify the Container
+
+```bash
+docker ps
+```
+
+### 4. View Container Logs
+
+```bash
+docker logs ai-api-week4-container
+```
+
+### 5. Stop the Container
+
+```bash
+docker stop ai-api-week4-container
+```
+
+### 6. Start the Container Again
+
+```bash
+docker start ai-api-week4-container
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| Quality | | |
-| Latency | | |
-| Cost | | |
+| GET | `/api/health` | Checks API health |
+| POST | `/api/chat` | Generates an AI response |
 
-## Results
+## API Documentation
 
-_To be completed after implementation._
+FastAPI automatically provides interactive Swagger documentation.
 
-## Failure cases
+Open:
 
-_To be documented._
+http://localhost:8001/docs
 
-## Conclusion
+### Example Chat Request
 
-_What did you learn?_
+```json
+{
+  "message": "Explain Docker in simple words."
+}
+```
 
-## Next steps
+### Example Health Response
 
-- [ ]
+```json
+{
+  "status": "healthy",
+  "message": "AI backend is running"
+}
+```
+
+## Key Docker Concepts Learned
+
+- **Image:** A packaged blueprint used to create containers.
+- **Container:** A running instance of a Docker image.
+- **Dockerfile:** Instructions for building an image.
+- **Dockerignore:** Files excluded from the Docker build context.
+- **Port Mapping:** Connects a host port to a container port.
+- **Environment Variables:** Configure applications without hardcoding secrets.
+- **Docker Logs:** Show application output and errors.
+
+## What I Learned
+
+I learned how to take an existing FastAPI application and package it into a Docker image.
+
+I also practiced running containers, mapping ports, managing container lifecycles, and inspecting logs.
+
+## Project Status
+
+Week 04 — AI Service Containerization
+
+**Status:** Implementation completed; final verification and documentation in progress.
+
+Part of my 52-week journey toward becoming a Full-Stack AI Engineer.
+
+GitHub: https://github.com/firaol20/ai-engineering-lab
