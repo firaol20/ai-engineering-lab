@@ -21,6 +21,7 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 | 03 | [LLM REST API](quarter-1-foundations/week-03-llm-rest-api/) | FastAPI backend with LLM integration, request validation, structured error handling, and automated API tests. | Completed |
 | 04 | [AI Service Containerization](quarter-1-foundations/week-04-ai-service-containerization/) | Package the AI-powered FastAPI service using Docker, build custom images, run containers, configure environment variables, and manage container lifecycles. | Completed |
 | 05 | [API Authentication and Usage Limits](quarter-1-foundations/week-05-api-authentication-and-usage-limits/) | Secure the AI API with API key authentication, tier-based sliding-window rate limiting, daily usage quotas, usage tracking, and automated tests. | Completed |
+| 06 | [Background AI Job Processor](quarter-1-foundations/week-06-background-ai-job-processor/) | Build an asynchronous task-processing system using FastAPI, Celery, and Redis, with background workers, job status tracking, result retrieval, and automatic retries. | Completed |
 
 ---
 
@@ -41,6 +42,9 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 - Uvicorn
 - Dependency Injection
 - API Authentication
+- Asynchronous Task Processing
+- Background Workers
+- Job Queues and Job Lifecycle Management
 
 ### AI Engineering
 - Large Language Models (LLMs)
@@ -53,6 +57,7 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 - AI Application Architecture
 - Prompt Injection and Safety Testing
 - AI Service Integration
+- AI Background Task Processing
 
 ### Security and API Management
 - API Key Authentication
@@ -76,16 +81,25 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 - Mocking and Monkeypatching
 - Deterministic Testing
 - Rate Limit and Quota Testing
+- Background Task Testing
 
-### Containerization and Deployment
+### Containerization and Infrastructure
 - Docker
 - Docker Images and Containers
 - Dockerfile
+- Docker Compose
 - Dockerignore
 - Container Port Mapping
 - Environment Variable Configuration
 - Container Lifecycle Management
 - Container Logs
+- Redis
+- Celery
+- Message Brokers
+- Task Queues
+- Task Status and Result Backends
+- Automatic Task Retries
+- Retry Backoff
 
 ### Tools and Platforms
 - Git and GitHub
@@ -95,6 +109,7 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 - Cursor
 - Docker Desktop
 - SQLite
+- Redis CLI
 
 ---
 
@@ -108,6 +123,13 @@ Rather than learning AI only through theory, this lab emphasizes building, testi
 | Q4 | Production AI Engineering | 40–52 |
 
 The roadmap is designed to build progressively, with projects developing from foundational AI applications into more advanced, reliable, and production-oriented systems.
+
+### Roadmap Highlights
+
+- **Q1 – Foundations:** Backend development, LLM integration, testing, API security, asynchronous processing, and AI application infrastructure.
+- **Q2 – RAG and Retrieval Systems:** Document processing, embeddings, vector databases, search, reranking, and retrieval-augmented generation.
+- **Q3 – AI Agents and Automation:** Function calling, agent workflows, tool use, memory, guardrails, and automation.
+- **Q4 – Production AI Engineering:** Full-stack AI applications, deployment, security, performance, evaluation, and a final capstone project.
 
 ---
 
@@ -158,12 +180,22 @@ ai-engineering-lab/
 |   |-- week-04-ai-service-containerization/
 |   |
 |   |-- week-05-api-authentication-and-usage-limits/
+|   |
+|   |-- week-06-background-ai-job-processor/
+|   |
+|   |-- ...
 |
 |-- quarter-2-rag/
+|   |
+|   |-- ...
 |
 |-- quarter-3-agents/
+|   |
+|   |-- ...
 |
 |-- quarter-4-production/
+|   |
+|   |-- ...
 |
 |-- docs/
 |
@@ -184,6 +216,8 @@ The repository structure evolves as new projects and experiments are completed.
 - Prioritize reliability, safety, and maintainability.
 - Document experiments, failures, and improvements.
 - Treat AI systems as software engineering systems, not just model prompts.
+- Understand the infrastructure behind AI-powered applications.
+- Prefer measurable results over assumptions.
 
 ---
 
